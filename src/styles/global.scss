@@ -123,6 +123,15 @@ input:focus-visible {
   padding: 1.5rem 0.5rem !important;
 }
 
+// Below desktop width the container is full-bleed, so the side padding must cover
+// Bulma's -0.75rem column margins or the page scrolls sideways by a few pixels.
+@media screen and (max-width: 1023px) {
+  .section {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+}
+
 .page-offset {
   margin-top: 4em;
 }
@@ -681,6 +690,13 @@ a.tag {
   &:focus {
     border-color: var(--accent);
     outline: none !important;
+  }
+}
+
+// iOS Safari zooms into inputs smaller than 16px when they get focus.
+@media screen and (max-width: 1023px) {
+  .archive-search-input {
+    font-size: 16px;
   }
 }
 

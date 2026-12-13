@@ -99,6 +99,23 @@ git push -u origin main
 
 Auto-deployment is on by default for Git imports, so later pushes redeploy by themselves.
 
+### If a deploy fails
+
+When you publish from github.com nothing checks the post before Hostinger builds it,
+so a typo in the frontmatter can stop the build, and the new post won't appear until
+the build succeeds. Open the website's build or deployment log in hPanel to see the
+error. The usual causes:
+
+- **A missing field.** Every post needs `title`, `description`, `date` and `category`.
+- **A bad date.** Write dates as `YYYY-MM-DD`, for example `2026-12-14`.
+- **An unquoted colon.** Write `title: "Redis: a primer"`, not `title: Redis: a primer`.
+- **A category or topic with no letters or numbers**, for example just an emoji.
+  The error message names the post and the field.
+- **A broken `---` line** at the start or end of the frontmatter.
+
+Fix the file on github.com and commit again; the site rebuilds on its own. If you
+work locally, `npm run build` shows the same errors before you push.
+
 ## 4. Work on it locally (optional)
 
 You need Node.js 22.22 or newer.
@@ -121,7 +138,7 @@ src/
   data/about.md         About page
   content/blog/         your posts (one .md file each)
   content.config.ts     post frontmatter schema
-  pages/                routes: /, /blogs/, /blogs/<post>/, /categories/, /topics/, /about/, /rss.xml, 404
+  pages/                routes: /, /blogs/, /blogs/<post>/, /categories/<name>/, /topics/<name>/, /about/, /rss.xml, 404
   components/           navbar, footer, cards, archive list, etc.
   layouts/BaseLayout.astro
   styles/global.scss    colors, fonts and all styling

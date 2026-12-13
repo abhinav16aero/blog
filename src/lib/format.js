@@ -3,16 +3,22 @@
 
 /**
  * Turn a label into a URL slug: "Algorithms & Data Structures" -> "algorithms-and-data-structures".
+ * Letters from any script are kept ("हिंदी" stays "हिंदी"); accents are dropped from Latin letters only
+ * ("Café" -> "cafe"); "+" and "#" are spelled out so "C", "C++" and "C#" stay distinct.
+ * Returns "" when the label has no letters or digits at all (e.g. only an emoji).
  * @param {string} text
  * @returns {string}
  */
 export function slugify(text) {
   return text
-    .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
+    .normalize('NFD')
+    .replace(/(\p{Script=Latin})\p{M}+/gu, '$1')
+    .normalize('NFC')
     .toLowerCase()
     .replace(/&/g, ' and ')
-    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/\+/g, ' plus ')
+    .replace(/#/g, ' sharp ')
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-')
     .replace(/^-+|-+$/g, '');
 }
 

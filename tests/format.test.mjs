@@ -18,6 +18,24 @@ test('slugify trims punctuation and strips accents', () => {
   assert.equal(slugify('  Hello, World!  '), 'hello-world');
   assert.equal(slugify('Café Notes'), 'cafe-notes');
   assert.equal(slugify('system-design'), 'system-design');
+  assert.equal(slugify('Node.js'), 'node-js');
+});
+
+test('slugify keeps letters from any script, so non-Latin names get a usable slug', () => {
+  assert.equal(slugify('हिंदी'), 'हिंदी');
+  assert.equal(slugify('Русский язык'), 'русский-язык');
+  assert.equal(slugify('中文 笔记'), '中文-笔记');
+});
+
+test('slugify spells out + and # so C, C++ and C# stay distinct', () => {
+  assert.equal(slugify('C'), 'c');
+  assert.equal(slugify('C++'), 'c-plus-plus');
+  assert.equal(slugify('C#'), 'c-sharp');
+});
+
+test('slugify returns an empty string when there is nothing usable', () => {
+  assert.equal(slugify('🚀'), '');
+  assert.equal(slugify(' -- '), '');
 });
 
 test('readingTime is words / 200 rounded up, minimum 1 minute', () => {

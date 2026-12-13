@@ -6,18 +6,19 @@ import { site } from '../../site.config';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
-  return getTopics(posts).map(({ slug }) => ({
+  return getTopics(posts).map(({ name, slug }) => ({
     params: { topic: slug },
-    props: { slug, posts: posts.filter((post) => post.data.topics.some((topic: string) => slugify(topic) === slug)) },
+    props: { name, posts: posts.filter((post) => post.data.topics.some((topic: string) => slugify(topic) === slug)) },
   }));
 }
 
 interface Props {
-  slug: string;
+  /** The topic as first written in a post, e.g. "C++". */
+  name: string;
   posts: Post[];
 }
 
-const { slug, posts } = Astro.props;
+const { name, posts } = Astro.props;
 ---
 
-<TaxonomyArchive heading={`#${slug}`} subtitle={`All ${site.blog.plural} tagged #${slug}.`} posts={posts} />
+<TaxonomyArchive heading={`#${name}`} subtitle={`All ${site.blog.plural} tagged #${name}.`} posts={posts} />

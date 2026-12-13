@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AuthorSidebar from '../../components/AuthorSidebar.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
-import { formatDate, slugify } from '../../lib/format.js';
+import { formatDate } from '../../lib/format.js';
 import { categoryUrl, getPublishedPosts, minutesToRead, topicUrl, type Post } from '../../lib/posts';
 import { site } from '../../site.config';
 
@@ -31,8 +31,9 @@ const { title, description, date, category, topics } = post.data;
     ]}
   />
 
-  <div class="columns">
-    <div class="column is-7-desktop is-12-tablet is-12-mobile">
+  <!-- Side by side from desktop width up; stacked (article, then sidebar) on tablets and phones. -->
+  <div class="columns is-desktop">
+    <div class="column is-7">
       <article>
         <h1 class="title has-text-primary is-size-2 is-size-3-mobile is-family-secondary is-italic post-title">{title}</h1>
 
@@ -41,7 +42,7 @@ const { title, description, date, category, topics } = post.data;
           {
             topics.map((topic) => (
               <a class="tag is-light is-family-monospace" href={topicUrl(topic)}>
-                #{slugify(topic)}
+                #{topic}
               </a>
             ))
           }
@@ -73,7 +74,7 @@ const { title, description, date, category, topics } = post.data;
       </article>
     </div>
 
-    <div class="column is-1"></div>
+    <div class="column is-1 is-hidden-touch"></div>
 
     <div class="column is-4">
       <AuthorSidebar />
