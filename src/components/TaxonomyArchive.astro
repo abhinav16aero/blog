@@ -1,0 +1,33 @@
+---
+// Shared body of the category and topic pages.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import PostArchive from './PostArchive.astro';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  /** Heading shown on the page, e.g. "Databases" or "#postgres". */
+  heading: string;
+  subtitle: string;
+  posts: Post[];
+}
+
+const { heading, subtitle, posts } = Astro.props;
+---
+
+<BaseLayout title={heading} description={subtitle}>
+  <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Blogs', href: '/blogs/' }, { label: heading }]} />
+
+  <div class="archive-shell">
+    <header class="taxonomy-header">
+      <h1 class="title is-size-3 is-family-secondary is-italic">
+        {heading}{' '}<span class="is-family-monospace has-text-grey taxonomy-count"><small>({posts.length})</small></span>
+      </h1>
+      <p class="has-text-grey">{subtitle}</p>
+    </header>
+    <hr />
+    <div style="margin-top: 1.5rem;">
+      <PostArchive posts={posts} />
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,140 @@
+# Personal blog
+
+A small personal website and blog built with [Astro](https://astro.build) and
+[Bulma](https://bulma.io). It has a home page, a blog with search and category
+filters, post pages, category and topic pages, an About page, an RSS feed, a
+sitemap, and a light/dark theme toggle.
+
+Posts are plain markdown files. **Adding a post = adding one `.md` file.**
+
+---
+
+## 1. Make it yours
+
+Everything personal lives in three places:
+
+| File | What it controls |
+| --- | --- |
+| `src/site.config.ts` | Your name, tagline, short bio, avatar, social links, menu, footer, home page cards |
+| `src/data/bio.md` | The paragraphs on the home page |
+| `src/data/about.md` | The About page |
+
+Then:
+
+- Replace `public/avatar.svg` with your photo, for example `public/avatar.jpg`, and set
+  `avatar: '/avatar.jpg'` in `src/site.config.ts`. A square JPG or PNG works best,
+  because link previews (Twitter, LinkedIn, WhatsApp) don't show SVG images.
+- Replace `public/favicon.svg` with your own icon.
+- Set `site:` in `astro.config.mjs` to your real domain, for example `https://yourname.com`.
+  It is used for canonical links, the RSS feed and the sitemap.
+- Delete the sample posts in `src/content/blog/`. Keep `_template.md`; it is ignored.
+
+## 2. Write a post
+
+Create a file in `src/content/blog/`. The file name becomes the URL:
+`src/content/blog/my-first-post.md` → `/blogs/my-first-post/`.
+
+```markdown
+---
+title: "My First Post"
+description: "One or two sentences shown in the blog list and in link previews."
+date: 2026-12-14
+category: "Distributed Systems"
+topics: ["system-design", "databases"]
+draft: false
+---
+
+Write your post here in markdown.
+```
+
+- **category**: one per post. It gets its own page and a filter pill on `/blogs/`.
+- **topics**: any number of tags. Each gets a page at `/topics/<topic>/`.
+- **draft: true**: the post shows up while you preview locally but is left out of the live site.
+- **Images**: put them in `public/images/` and use `![alt text](/images/photo.png)`.
+- **Code blocks**: use fenced blocks with a language, like ```` ```python ````.
+
+`src/content/blog/_template.md` has a ready-to-copy version of the above.
+
+## 3. Publish
+
+The site deploys from GitHub to Hostinger. Once the one-time setup below is done,
+**every push to `main` rebuilds and redeploys the site automatically**, usually within a
+minute or two.
+
+To publish a post from the browser (no tools needed):
+
+1. Open your repository on github.com and go to `src/content/blog/`.
+2. Click **Add file → Create new file**, name it `my-post.md`, and paste the frontmatter template.
+3. Write the post and click **Commit changes**.
+
+Or from your computer:
+
+```bash
+git add src/content/blog/my-post.md
+git commit -m "New post: My Post"
+git push
+```
+
+### One-time setup: GitHub
+
+```bash
+cd site
+git remote add origin https://github.com/<your-username>/<your-repo>.git
+git push -u origin main
+```
+
+(Create an empty repository on github.com first, without a README or .gitignore.)
+
+### One-time setup: Hostinger (Business or Cloud plan)
+
+1. In hPanel go to **Websites → Add Website → Node.js web app**.
+2. Choose **Import Git repository**, authorize Hostinger's GitHub app for your repository, and pick the `main` branch.
+3. Use these build settings:
+   - Framework / application type: **Astro**
+   - Build command: `npm run build`
+   - Output directory: `dist`
+   - Entry file / start command: **leave empty**. The site is static.
+   - Node.js version: **24**. Astro 7.4.1 needs Node 22.22 or newer.
+4. Deploy, then connect your domain.
+
+Auto-deployment is on by default for Git imports, so later pushes redeploy by themselves.
+
+## 4. Work on it locally (optional)
+
+You need Node.js 22.22 or newer.
+
+```bash
+npm install
+npm run dev      # live preview at http://localhost:4321
+npm run build    # build the static site into dist/
+npm run preview  # serve the built dist/ locally
+npm run check    # type-check
+npm test         # unit tests for the date, slug, reading-time and filter helpers
+```
+
+## Project layout
+
+```
+src/
+  site.config.ts        your settings
+  data/bio.md           home page bio
+  data/about.md         About page
+  content/blog/         your posts (one .md file each)
+  content.config.ts     post frontmatter schema
+  pages/                routes: /, /blogs/, /blogs/<post>/, /categories/, /topics/, /about/, /rss.xml, 404
+  components/           navbar, footer, cards, archive list, etc.
+  layouts/BaseLayout.astro
+  styles/global.scss    colors, fonts and all styling
+  lib/                  helpers (dates, slugs, reading time, filtering)
+public/                 files served as-is (avatar, favicon, images)
+tests/                  unit tests (run with npm test)
+```
+
+## Notes
+
+- **Versions:** Astro is pinned to `7.4.1`, the newest release that runs on Node 22.22.
+  To upgrade Astro, first upgrade Node to 22.23.4 or newer, or to Node 24.
+- **Bulma** is pinned to `0.9.4`. Sass may print deprecation notices for it; they are
+  silenced in `astro.config.mjs` and harmless.
+- **Telemetry:** Astro sends anonymous usage data by default. Run `npx astro telemetry disable`
+  to turn it off on your machine.

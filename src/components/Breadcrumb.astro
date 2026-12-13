@@ -1,0 +1,26 @@
+---
+interface Props {
+  items: { label: string; href?: string }[];
+}
+
+const { items } = Astro.props;
+const last = items.length - 1;
+---
+
+<nav class="breadcrumb is-hidden-mobile" aria-label="Breadcrumbs">
+  <ul>
+    {
+      items.map((item, i) =>
+        i === last ? (
+          <li class="is-active">
+            <a aria-current="page">{item.label}</a>
+          </li>
+        ) : (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ),
+      )
+    }
+  </ul>
+</nav>

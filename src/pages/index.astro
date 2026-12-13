@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExploreCard from '../components/ExploreCard.astro';
+import LatestCard from '../components/LatestCard.astro';
+import SocialPills from '../components/SocialPills.astro';
+import { Content as Bio } from '../data/bio.md';
+import { getPublishedPosts } from '../lib/posts';
+import { site } from '../site.config';
+
+const posts = await getPublishedPosts();
+const latest = posts.slice(0, 2);
+const cards = site.explore.cards;
+// Two cards fill the row side by side; three or more use a 3-column grid like the reference.
+const cardColumns = cards.length <= 2 ? 'is-6-desktop is-6-tablet' : 'is-4-desktop is-6-tablet';
+---
+
+<BaseLayout>
+  <div class="hero-wrap">
+    <div class="columns is-vcentered">
+      <div class="column is-5 is-hidden-tablet">
+        <div class="image hero-photo hero-photo-mobile">
+          <img src={site.avatar} alt={site.name} width="256" height="256" decoding="async" fetchpriority="high" />
+        </div>
+      </div>
+
+      <div class="column is-7">
+        <section>
+          <h1 class="title is-size-2 is-size-3-mobile is-family-secondary is-italic">Hey, I am {site.firstName}</h1>
+          <p class="title is-size-4 is-size-5-mobile has-text-primary is-family-secondary is-italic" style="line-height: 1.5em;">
+            {site.tagline}
+          </p>
+          <div class="content">
+            <Bio />
+          </div>
+          <SocialPills />
+        </section>
+      </div>
+
+      <div class="column is-1"></div>
+
+      <div class="column is-4 is-hidden-mobile">
+        <div class="image section hero-photo">
+          <img src={site.avatar} alt={site.name} width="300" height="300" decoding="async" fetchpriority="high" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="explore-section">
+    <div class="explore-header">
+      <h2 class="is-size-4 is-size-5-mobile has-text-weight-bold is-family-secondary is-italic">{site.explore.title}</h2>
+      <p class="has-text-grey" style="margin-top: 0.25rem;">{site.explore.subtitle}</p>
+    </div>
+    <div class="columns is-multiline is-variable is-3 explore-grid">
+      {
+        cards.map((card) => (
+          <div class={`column ${cardColumns} is-12-mobile`}>
+            <ExploreCard
+              tag={card.tag}
+              title={card.title}
+              description={card.description}
+              href={card.href}
+              action={card.action}
+              count={card.showPostCount ? posts.length : undefined}
+            />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    latest.length > 0 && (
+      <section class="home-latest">
+        <div class="section-head">
+          <div class="section-eyebrow is-family-monospace">Latest {site.blog.plural}</div>
+          <a href="/blogs/" class="view-all is-family-monospace">
+            View all &rarr;
+          </a>
+        </div>
+        <div class="latest-grid">
+          {latest.map((post) => (
+            <LatestCard post={post} level={3} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

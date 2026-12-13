@@ -1,0 +1,26 @@
+---
+import { formatDate } from '../lib/format.js';
+import { minutesToRead, postUrl, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  /** Heading level for the title, so the page outline stays correct. */
+  level?: 2 | 3;
+}
+
+const { post, level = 2 } = Astro.props;
+const { title, description, category, date } = post.data;
+const Heading = level === 3 ? 'h3' : 'h2';
+---
+
+<a href={postUrl(post)} class="latest-card">
+  <div class="latest-card-meta is-family-monospace">
+    <span class="latest-cat">{category}</span>
+    <span class="meta-dot" aria-hidden="true">&middot;</span>
+    <time datetime={formatDate(date, 'iso')}>{formatDate(date, 'long')}</time>
+    <span class="meta-dot" aria-hidden="true">&middot;</span>
+    <span>{minutesToRead(post)} min read</span>
+  </div>
+  <Heading class="latest-card-title">{title}</Heading>
+  <p class="latest-card-desc">{description}</p>
+</a>

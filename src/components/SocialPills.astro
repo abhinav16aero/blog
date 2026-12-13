@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../site.config';
+
+interface Props {
+  /** full: icon + label + count (home) · labels: small icon + label (footer) · icons: icon only (sidebar) */
+  variant?: 'full' | 'labels' | 'icons';
+}
+
+const { variant = 'full' } = Astro.props;
+---
+
+<div class:list={['social-pill-group', { 'is-small': variant === 'labels' }]}>
+  {
+    site.socials.map((social) => (
+      <a
+        class="social-pill"
+        href={social.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={social.count ? `${social.label} (${social.count})` : social.label}
+        aria-label={variant === 'icons' ? social.label : undefined}
+      >
+        <span class="icon">
+          <Icon name={social.icon} />
+        </span>
+        {variant !== 'icons' && (
+          <span class="social-label">
+            {variant === 'full' && social.count ? `${social.label} (${social.count})` : social.label}
+          </span>
+        )}
+      </a>
+    ))
+  }
+</div>

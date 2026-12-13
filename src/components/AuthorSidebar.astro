@@ -1,0 +1,14 @@
+---
+import SocialPills from './SocialPills.astro';
+import { site } from '../site.config';
+---
+
+<aside class="author-sidebar" aria-label="About the author">
+  <figure class="image is-128x128 sidebar-photo">
+    <img src={site.avatar} alt={site.name} width="128" height="128" loading="lazy" decoding="async" />
+  </figure>
+  <div class="content">
+    <p>{site.shortBio}</p>
+  </div>
+  <SocialPills variant="icons" />
+</aside>

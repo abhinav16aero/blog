@@ -1,0 +1,164 @@
+---
+import EntryRow from './EntryRow.astro';
+import Icon from './Icon.astro';
+import LatestCard from './LatestCard.astro';
+import { groupByYear } from '../lib/format.js';
+import { countLabel } from '../lib/filter.js';
+import { getCategories, type Post } from '../lib/posts';
+import { site } from '../site.config';
+
+interface Props {
+  posts: Post[];
+  /** Show the two newest posts as cards above the list. */
+  showLatest?: boolean;
+  /** Show category filter pills. */
+  showPills?: boolean;
+}
+
+const { posts, showLatest = false, showPills = false } = Astro.props;
+const { singular, plural } = site.blog;
+const latest = showLatest ? posts.slice(0, 2) : [];
+const categories = showPills ? getCategories(posts) : [];
+const years = groupByYear(posts, (post) => post.data.date);
+---
+
+{
+  posts.length === 0 ? (
+    <p class="has-text-grey">No {plural} yet.</p>
+  ) : (
+    <div class="archive" data-archive data-singular={singular} data-plural={plural}>
+      {latest.length > 0 && (
+        <section class="latest-section" data-latest>
+          <div class="section-eyebrow is-family-monospace">Latest {plural}</div>
+          <div class="latest-grid">
+            {latest.map((post) => (
+              <LatestCard post={post} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div class="archive-controls">
+        <div class="search-row">
+          <label class="search-input-wrap">
+            <span class="is-sr-only">Search {plural}</span>
+            <Icon name="search" size={16} strokeWidth={2} class="search-icon" />
+            <input
+              type="search"
+              class="archive-search-input"
+              data-search
+              placeholder={`Search ${plural} by title, topic, or keyword...`}
+              autocomplete="off"
+            />
+          </label>
+          <span class="results-status is-family-monospace has-text-grey" data-status aria-live="polite">
+            {countLabel(posts.length, singular, plural)}
+          </span>
+        </div>
+
+        {categories.length > 0 && (
+          <div class="cat-pills" role="group" aria-label="Filter by category">
+            <button type="button" class="cat-pill is-active" data-category="all" aria-pressed="true">
+              <span>All</span>
+              <span class="pill-count">{posts.length}</span>
+            </button>
+            {categories.map((category) => (
+              <button type="button" class="cat-pill" data-category={category.slug} aria-pressed="false">
+                <span>{category.name}</span>
+                <span class="pill-count">{category.count}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div class="archive-list">
+        {years.map(({ year, items }) => (
+          <section class="year-group" data-year={year}>
+            <div class="year-header">
+              <h2 class="year-heading is-family-monospace">{year}</h2>
+              <span class="year-count is-family-monospace has-text-grey" data-year-count>
+                {items.length}
+              </span>
+            </div>
+            <ul class="entry-rows">
+              {items.map((post) => (
+                <EntryRow post={post} />
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <div class="empty-results" data-empty hidden>
+        <p class="has-text-grey">No {plural} match your current filter.</p>
+        <button type="button" class="reset-btn is-family-monospace" data-reset>
+          Reset filters
+        </button>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  import { applyFilter, countLabel } from '../lib/filter.js';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-archive]')) {
+    const singular = root.dataset.singular ?? 'post';
+    const plural = root.dataset.plural ?? 'posts';
+    const input = root.querySelector<HTMLInputElement>('[data-search]');
+    const pills = [...root.querySelectorAll<HTMLButtonElement>('.cat-pill')];
+    const rows = [...root.querySelectorAll<HTMLElement>('.entry-row')];
+    const groups = [...root.querySelectorAll<HTMLElement>('.year-group')];
+    const latest = root.querySelector<HTMLElement>('[data-latest]');
+    const status = root.querySelector<HTMLElement>('[data-status]');
+    const empty = root.querySelector<HTMLElement>('[data-empty]');
+    const data = rows.map((row) => ({
+      category: row.dataset.category ?? '',
+      search: row.dataset.search ?? '',
+      year: row.dataset.year ?? '',
+    }));
+    let category = 'all';
+
+    const selectPill = (selected: string) => {
+      for (const pill of pills) {
+        const on = pill.dataset.category === selected;
+        pill.classList.toggle('is-active', on);
+        pill.setAttribute('aria-pressed', String(on));
+      }
+    };
+
+    const update = () => {
+      const result = applyFilter(data, { category, query: input?.value ?? '' });
+      rows.forEach((row, i) => {
+        row.hidden = !result.visible[i];
+      });
+      for (const group of groups) {
+        const count = result.yearCounts[group.dataset.year ?? ''] ?? 0;
+        group.hidden = count === 0;
+        const label = group.querySelector('[data-year-count]');
+        if (label) label.textContent = String(count);
+      }
+      if (latest) latest.hidden = result.active;
+      if (status) status.textContent = countLabel(result.total, singular, plural);
+      if (empty) empty.hidden = result.total > 0;
+    };
+
+    for (const pill of pills) {
+      pill.addEventListener('click', () => {
+        category = pill.dataset.category ?? 'all';
+        selectPill(category);
+        update();
+      });
+    }
+
+    input?.addEventListener('input', update);
+
+    root.querySelector('[data-reset]')?.addEventListener('click', () => {
+      category = 'all';
+      if (input) input.value = '';
+      selectPill('all');
+      update();
+    });
+  }
+</script>

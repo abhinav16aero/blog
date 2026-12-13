@@ -1,0 +1,23 @@
+---
+import TaxonomyArchive from '../../components/TaxonomyArchive.astro';
+import { slugify } from '../../lib/format.js';
+import { getCategories, getPublishedPosts, type Post } from '../../lib/posts';
+import { site } from '../../site.config';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return getCategories(posts).map(({ name, slug }) => ({
+    params: { category: slug },
+    props: { name, posts: posts.filter((post) => slugify(post.data.category) === slug) },
+  }));
+}
+
+interface Props {
+  name: string;
+  posts: Post[];
+}
+
+const { name, posts } = Astro.props;
+---
+
+<TaxonomyArchive heading={name} subtitle={`All ${site.blog.plural} in ${name}.`} posts={posts} />

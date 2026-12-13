@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import PostArchive from '../../components/PostArchive.astro';
+import { getPublishedPosts } from '../../lib/posts';
+import { site } from '../../site.config';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout title={site.blog.title} description={site.blog.description}>
+  <div class="section archive-shell">
+    <header class="page-header">
+      <div class="page-header-top">
+        <h1 class="title is-size-2 is-size-3-mobile is-family-secondary is-italic page-header-title">
+          <span>{site.blog.title}</span>
+          <span class="page-header-count is-family-monospace">{posts.length}</span>
+        </h1>
+        <a href="/rss.xml" target="_blank" rel="noopener" title={`RSS feed for ${site.name}`} class="rss-pill is-family-monospace">
+          <Icon name="rss" size={14} strokeWidth={2} />
+          <span>RSS Feed</span>
+        </a>
+      </div>
+      <p class="page-header-subtitle has-text-grey">{site.blog.description}</p>
+    </header>
+
+    <PostArchive posts={posts} showLatest showPills />
+  </div>
+</BaseLayout>

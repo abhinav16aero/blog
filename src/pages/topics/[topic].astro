@@ -1,0 +1,23 @@
+---
+import TaxonomyArchive from '../../components/TaxonomyArchive.astro';
+import { slugify } from '../../lib/format.js';
+import { getPublishedPosts, getTopics, type Post } from '../../lib/posts';
+import { site } from '../../site.config';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return getTopics(posts).map(({ slug }) => ({
+    params: { topic: slug },
+    props: { slug, posts: posts.filter((post) => post.data.topics.some((topic: string) => slugify(topic) === slug)) },
+  }));
+}
+
+interface Props {
+  slug: string;
+  posts: Post[];
+}
+
+const { slug, posts } = Astro.props;
+---
+
+<TaxonomyArchive heading={`#${slug}`} subtitle={`All ${site.blog.plural} tagged #${slug}.`} posts={posts} />

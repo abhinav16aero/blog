@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AuthorSidebar from '../components/AuthorSidebar.astro';
+import { Content as About } from '../data/about.md';
+import { site } from '../site.config';
+---
+
+<BaseLayout title="About" description={site.shortBio}>
+  <div class="columns">
+    <div class="column is-7-desktop is-12-tablet is-12-mobile">
+      <h1 class="title is-size-2 is-size-3-mobile is-family-secondary is-italic">About</h1>
+      <div class="content blog-content">
+        <About />
+      </div>
+    </div>
+
+    <div class="column is-1"></div>
+
+    <div class="column is-4">
+      <AuthorSidebar />
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+interface Props {
+  tag: string;
+  title: string;
+  description: string;
+  href: string;
+  action: string;
+  count?: number;
+}
+
+const { tag, title, description, href, action, count } = Astro.props;
+---
+
+<a href={href} class="box explore-card">
+  <div class="card-top">
+    <span class="card-tag is-family-monospace">{tag}</span>
+    {count !== undefined && <span class="card-count is-family-monospace">{count}</span>}
+  </div>
+  <h3 class="card-title is-size-5 has-text-weight-bold">{title}</h3>
+  <p class="card-desc has-text-grey">{description}</p>
+  <div class="card-action is-family-monospace is-size-7">
+    <span>{action}</span>
+    <span class="arrow" aria-hidden="true">&rarr;</span>
+  </div>
+</a>

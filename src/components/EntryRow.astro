@@ -1,0 +1,31 @@
+---
+import { formatDate, searchText, slugify } from '../lib/format.js';
+import { categoryUrl, minutesToRead, postUrl, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, category, topics, date } = post.data;
+---
+
+<li
+  class="entry-row"
+  data-category={slugify(category)}
+  data-year={String(date.getUTCFullYear())}
+  data-search={searchText({ title, description, category, topics })}
+>
+  <time class="entry-date is-family-monospace has-text-grey" datetime={formatDate(date, 'iso')} title={formatDate(date, 'long')}>
+    {formatDate(date, 'short')}
+  </time>
+  <div class="entry-main">
+    <a href={postUrl(post)} class="entry-title">{title}</a>
+    <p class="entry-desc">{description}</p>
+    <div class="entry-meta is-family-monospace">
+      <a href={categoryUrl(category)} class="entry-cat-link">{category}</a>
+      <span class="meta-dot" aria-hidden="true">&middot;</span>
+      <span>{minutesToRead(post)} min read</span>
+    </div>
+  </div>
+</li>

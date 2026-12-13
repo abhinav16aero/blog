@@ -1,0 +1,89 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../site.config';
+
+const path = Astro.url.pathname;
+
+// "Blogs" also stays highlighted on category and topic pages.
+const isActive = (href: string) =>
+  href !== '/' && (path.startsWith(href) || (href === '/blogs/' && /^\/(categories|topics)\//.test(path)));
+---
+
+<header class="site-nav-wrap">
+  <nav class="navbar container is-fixed-top site-navbar" aria-label="Main navigation">
+    <div class="navbar-brand">
+      <div class="navbar-item brand-item">
+        <a href="/" class="is-size-4 has-text-weight-bold has-text-black is-family-secondary is-italic brand-link">
+          {site.name}
+        </a>
+      </div>
+      <button
+        type="button"
+        class="navbar-burger"
+        id="nav-burger"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="navbar-menu" id="nav-menu">
+      <div class="navbar-end nav-links-group">
+        {
+          site.nav.map((item) => (
+            <a
+              class:list={['navbar-item nav-link', { 'is-active': isActive(item.href) }]}
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <span class="nav-divider is-hidden-touch" aria-hidden="true"></span>
+        <div class="navbar-item nav-toggle-item">
+          <button id="theme-toggle" class="dark-mode-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <Icon name="sun" size={24} strokeWidth={2} class="icon-sun" />
+            <Icon name="moon" size={24} strokeWidth={2} class="icon-moon" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const burger = document.getElementById('nav-burger');
+  const menu = document.getElementById('nav-menu');
+  burger?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('is-active') ?? false;
+    burger.classList.toggle('is-active', open);
+    burger.setAttribute('aria-expanded', String(open));
+  });
+
+  const root = document.documentElement;
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // Storage can be unavailable (e.g. strict privacy settings); the toggle still works for this page.
+    }
+  });
+
+  // Follow the operating system's setting until the visitor picks a theme themselves.
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch {
+      saved = null;
+    }
+    if (!saved) root.dataset.theme = event.matches ? 'dark' : 'light';
+  });
+</script>
