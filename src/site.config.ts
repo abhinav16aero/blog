@@ -144,19 +144,13 @@ export const site = {
   // },
 
   comments: {
-        data-repo="abhinav16aero/blog"
-        data-repo-id="R_kgDOWTiCTQ"
-        data-category="Comments"
-        data-category-id="DIC_kwDOWTiCTc4DNedk"
-        data-mapping="specific"
-        data-term="Comments"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="bottom"
-        data-theme="preferred_color_scheme"
-        data-lang="en"
-        data-loading="lazy"
-        crossorigin="anonymous"
+        repo: "abhinav16aero/blog",
+        repoId: "R_kgDOWTiCTQ",
+        category: "Comments",
+        categoryId: "DIC_kwDOWTiCTc4DNedk",
+        mapping: "specific",
+        term: "Comments",
+        dataloading: "lazy",
+        crossorigin: "anonymous"
       },
 };
