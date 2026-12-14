@@ -116,6 +116,35 @@ error. The usual causes:
 Fix the file on github.com and commit again; the site rebuilds on its own. If you
 work locally, `npm run build` shows the same errors before you push.
 
+## Comments (Giscus)
+
+Posts can show a comments section powered by [Giscus](https://giscus.app). Comments are
+stored as GitHub Discussions in your repository: free, no ads, no tracking, and readers
+sign in with GitHub. The section follows the site's light/dark toggle.
+
+It is **off until you fill in `comments` in `src/site.config.ts`**. One-time setup:
+
+1. Make the GitHub repository **public**. Then enable **Discussions** under
+   Settings → General → Features.
+2. Install the Giscus app on the repository: https://github.com/apps/giscus
+3. In the repo's Discussions, create a category for comments, for example "Comments".
+   Make it the **Announcement** type, so only Giscus (and you) can start new threads.
+4. Open https://giscus.app, enter your repository and pick that category. In the
+   generated snippet, copy `data-repo-id` and `data-category-id`.
+5. Fill in all four values and push:
+
+   ```ts
+   comments: {
+     repo: 'abhinav16aero/your-repo',
+     repoId: 'R_kgDO...',
+     category: 'Comments',
+     categoryId: 'DIC_kwDO...',
+   },
+   ```
+
+Each post's thread is keyed by its URL. Renaming a post's file therefore starts a new,
+empty thread; the old discussion stays in GitHub.
+
 ## 4. Work on it locally (optional)
 
 You need Node.js 22.22 or newer.

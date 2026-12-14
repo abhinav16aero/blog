@@ -130,4 +130,16 @@ export const site = {
   },
 
   footer,
+
+  /**
+   * Comments below each post, powered by Giscus (stored as GitHub Discussions in your repo).
+   * Stays off until all four values are filled in. See "Comments (Giscus)" in README.md:
+   * get repoId and categoryId from https://giscus.app after enabling Discussions on the repo.
+   */
+  comments: {
+    repo: '', // e.g. 'abhinav16aero/blog'
+    repoId: '',
+    category: '', // e.g. 'Comments'
+    categoryId: '',
+  },
 };

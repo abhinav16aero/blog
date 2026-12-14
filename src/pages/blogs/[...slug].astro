@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AuthorSidebar from '../../components/AuthorSidebar.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import Comments from '../../components/Comments.astro';
 import { formatDate } from '../../lib/format.js';
 import { categoryUrl, getPublishedPosts, minutesToRead, topicUrl, type Post } from '../../lib/posts';
 import { site } from '../../site.config';
@@ -72,6 +73,8 @@ const { title, description, date, category, topics } = post.data;
           <Content />
         </div>
       </article>
+
+      <Comments />
     </div>
 
     <div class="column is-1 is-hidden-touch"></div>
