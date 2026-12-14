@@ -15,6 +15,7 @@ Critical questions arise: _What_ is the precise function of the Transformer? _Wh
 Although there exists a vague and intuitive notion that the Transformer "captures the relationship between each word with each other word," but _what_ exactly does that mean? _What_ precisely does this concept entail, and _how_ does it empower the Transformer's Attention to understand the subtleties in each word within a sequence? These inquiries prompt a more thorough exploration into the mechanics of the transformer architecture and the mathematical principles governing its cognitive processes.
 
 ![The Transformer architecture](/images/transformers/architecture.png)
+
 _Image taken from [Attention is all you need](https://arxiv.org/pdf/1706.03762.pdf)._
 
 ## Attention Layer
