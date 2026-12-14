@@ -136,10 +136,27 @@ export const site = {
    * Stays off until all four values are filled in. See "Comments (Giscus)" in README.md:
    * get repoId and categoryId from https://giscus.app after enabling Discussions on the repo.
    */
+  // comments: {
+  //   repo: '', // e.g. 'abhinav16aero/blog'
+  //   repoId: '',
+  //   category: '', // e.g. 'Comments'
+  //   categoryId: '',
+  // },
+
   comments: {
-    repo: '', // e.g. 'abhinav16aero/blog'
-    repoId: '',
-    category: '', // e.g. 'Comments'
-    categoryId: '',
-  },
+        data-repo="abhinav16aero/blog"
+        data-repo-id="R_kgDOWTiCTQ"
+        data-category="Comments"
+        data-category-id="DIC_kwDOWTiCTc4DNedk"
+        data-mapping="specific"
+        data-term="Comments"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+      },
 };
