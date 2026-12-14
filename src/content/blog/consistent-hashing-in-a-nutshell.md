@@ -1,6 +1,6 @@
 ---
 title: "Consistent Hashing in a Nutshell"
-description: "Why hash(key) % N falls apart the moment you add a server, and how a hash ring with virtual nodes moves only a small slice of keys instead. A sample post."
+description: "Why hash(key) % N falls apart the moment you add a server, and how a hash ring with virtual nodes moves only a small slice of keys instead."
 date: 2026-07-14
 category: "Distributed Systems"
 topics: ["hashing", "scalability", "system-design"]

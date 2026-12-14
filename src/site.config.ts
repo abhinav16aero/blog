@@ -60,7 +60,7 @@ const exploreCards: ExploreCard[] = [
     tag: 'Long-form',
     title: 'Blogs',
     href: '/blogs/',
-    description: 'In-depth essays on software engineering, systems, and what I learn along the way.',
+    description: 'In-depth essays on LLM inference, KV caching, and systems.',
     action: 'View blogs',
     showPostCount: true,
   },
@@ -96,16 +96,16 @@ const footer: { heading: string; links: FooterLink[] }[] = [
 
 export const site = {
   /** Shown in the top-left of every page, the footer, and browser tabs. */
-  name: 'Your Name',
+  name: 'Abhinav Kumar',
   /** Used in the home page greeting: "Hey, I am …". */
-  firstName: 'Your Name',
+  firstName: 'Abhinav',
   /** Red line under the greeting on the home page. */
-  tagline: 'software, systems, and everything in between.',
+  tagline: 'llm inference, kv caches, and systems. always measuring.',
   /** Default description for search engines and link previews. */
-  description: 'Personal website and blog of Your Name: essays on software engineering and systems.',
+  description: 'Personal website and blog of Abhinav Kumar: essays on LLM inference, KV caching, and systems.',
   /** Two-line bio shown beside posts and on the About page. */
   shortBio:
-    'Software engineer writing about systems, code, and the craft of building things. Replace this line in src/site.config.ts.',
+    'Engineer working on LLM inference: KV cache tiering, eviction policies, and speculative decoding on SGLang.',
   /** Your photo, in /public. A square JPG or PNG works best for link previews. */
   avatar: '/avatar.svg',
   email,
@@ -118,7 +118,7 @@ export const site = {
 
   blog: {
     title: 'Blogs',
-    description: 'Long-form essays on software engineering, systems, and the things I am learning.',
+    description: 'Long-form essays on LLM inference, KV caching, transformers, and distributed systems.',
     singular: 'essay',
     plural: 'essays',
   },
