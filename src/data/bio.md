@@ -1,11 +1,13 @@
-I am a software engineer who likes building things and writing down how they work.
-This is placeholder text: replace it with a few short paragraphs about yourself in
-`src/data/bio.md`. Links work like normal markdown, for example to my [essays](/blogs/).
+I am a software engineer working on AI systems, where model quality, latency, and
+reliability have to meet. These days most of my time goes into **LLM inference**:
+how the KV cache is stored, evicted, and reused, and how scheduling and memory
+decisions turn into real throughput on a GPU.
 
-Currently, I work at **Your Company**, where I spend my days on backend systems,
-APIs, and the occasional production fire. Previously, I worked on a mix of web
-products and infrastructure.
+Before this, I worked across a mix of industry and research roles: agentic tools and
+memory architectures, multi-agent document processing, NLP pipelines, and
+learning-based planning for robotics. I studied engineering at an IIT, picking up
+computer science along the way.
 
-I write long-form [essays](/blogs/) about engineering, systems, and the lessons
-I pick up along the way. If you want to know more, read [about me](/about/) or
-say hello on any of the links below.
+I like measuring things before believing them. I write long-form [essays](/blogs/)
+about what those measurements taught me. You can read more [about me](/about/) or
+find me on the links below.

@@ -47,13 +47,13 @@ export interface ExploreCard {
 }
 
 const socials: SocialLink[] = [
-  { label: 'GitHub', url: 'https://github.com/your-handle', icon: 'github' },
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/your-handle', icon: 'linkedin' },
-  { label: 'Twitter', url: 'https://x.com/your-handle', icon: 'twitter' },
+  { label: 'GitHub', url: 'https://github.com/abhinav16aero', icon: 'github' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/abhinav16aero', icon: 'linkedin' },
+  // { label: 'Twitter', url: 'https://x.com/your-handle', icon: 'twitter' },
 ];
 
 /** Leave empty to hide the email link in the footer. */
-const email = '';
+const email = 'anu55abhi@gmail.com';
 
 const exploreCards: ExploreCard[] = [
   {
@@ -102,10 +102,10 @@ export const site = {
   /** Red line under the greeting on the home page. */
   tagline: 'llm inference, kv caches, and systems. always measuring.',
   /** Default description for search engines and link previews. */
-  description: 'Personal website and blog of Abhinav Kumar: essays on LLM inference, KV caching, and systems.',
+  description: 'Blog of Abhinav Kumar: essays on LLM inference, KV caching, and systems.',
   /** Two-line bio shown beside posts and on the About page. */
   shortBio:
-    'Engineer working on LLM inference: KV cache tiering, eviction policies, and speculative decoding on SGLang.',
+    'Engineer working on LLM inference.',
   /** Your photo, in /public. A square JPG or PNG works best for link previews. */
   avatar: '/avatar.svg',
   email,
