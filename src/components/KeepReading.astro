@@ -1,0 +1,24 @@
+---
+// Other posts to read next. Chosen by relatedPosts() in src/lib/related.js.
+import LatestCard from './LatestCard.astro';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+{
+  posts.length > 0 && (
+    <section class="keep-reading">
+      <h2 class="section-eyebrow is-family-monospace">Keep reading</h2>
+      <div class="latest-grid">
+        {posts.map((post) => (
+          <LatestCard post={post} level={3} showDate={false} />
+        ))}
+      </div>
+    </section>
+  )
+}

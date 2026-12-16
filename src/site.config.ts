@@ -12,6 +12,7 @@ export type IconName =
   | 'instagram'
   | 'mail'
   | 'rss'
+  | 'link'
   | 'arrow-up-right'
   | 'sun'
   | 'moon'
@@ -133,24 +134,22 @@ export const site = {
 
   /**
    * Comments below each post, powered by Giscus (stored as GitHub Discussions in your repo).
-   * Stays off until all four values are filled in. See "Comments (Giscus)" in README.md:
-   * get repoId and categoryId from https://giscus.app after enabling Discussions on the repo.
+   * Stays off unless all four values are filled in. Each post gets its own thread, named after its
+   * address. See "Comments (Giscus)" in README.md.
    */
-  // comments: {
-  //   repo: '', // e.g. 'abhinav16aero/blog'
-  //   repoId: '',
-  //   category: '', // e.g. 'Comments'
-  //   categoryId: '',
-  // },
-
   comments: {
-        repo: "abhinav16aero/blog",
-        repoId: "R_kgDOWTiCTQ",
-        category: "Comments",
-        categoryId: "DIC_kwDOWTiCTc4DNedk",
-        mapping: "specific",
-        term: "Comments",
-        dataloading: "lazy",
-        crossorigin: "anonymous"
-      },
+    repo: 'abhinav16aero/blog',
+    repoId: 'R_kgDOWTiCTQ',
+    category: 'Comments',
+    categoryId: 'DIC_kwDOWTiCTc4DNedk',
+  },
+
+  /**
+   * Private view counts, powered by GoatCounter (no cookies). Put your site code here: for
+   * https://abhinavkr.goatcounter.com it is 'abhinavkr'. Leave empty to turn counting off.
+   * See "View counts (GoatCounter)" in README.md.
+   */
+  analytics: {
+    goatcounter: '',
+  },
 };

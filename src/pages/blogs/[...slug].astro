@@ -4,22 +4,27 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import AuthorSidebar from '../../components/AuthorSidebar.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Comments from '../../components/Comments.astro';
+import KeepReading from '../../components/KeepReading.astro';
+import ShareRow from '../../components/ShareRow.astro';
 import { formatDate } from '../../lib/format.js';
-import { categoryUrl, getPublishedPosts, minutesToRead, topicUrl, type Post } from '../../lib/posts';
+import { categoryUrl, getPublishedPosts, minutesToRead, postUrl, topicUrl, type Post } from '../../lib/posts';
+import { relatedPosts } from '../../lib/related.js';
 import { site } from '../../site.config';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, related: relatedPosts(post, posts, 2) } }));
 }
 
 interface Props {
   post: Post;
+  related: Post[];
 }
 
-const { post } = Astro.props;
+const { post, related } = Astro.props;
 const { Content } = await render(post);
 const { title, description, date, category, topics } = post.data;
+const shareUrl = new URL(postUrl(post), Astro.site).href;
 ---
 
 <BaseLayout title={title} description={description} type="article">
@@ -74,6 +79,8 @@ const { title, description, date, category, topics } = post.data;
         </div>
       </article>
 
+      <ShareRow url={shareUrl} title={title} />
+      <KeepReading posts={related} />
       <Comments />
     </div>
 

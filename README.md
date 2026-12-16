@@ -25,8 +25,9 @@ Then:
   `avatar: '/avatar.jpg'` in `src/site.config.ts`. A square JPG or PNG works best,
   because link previews (Twitter, LinkedIn, WhatsApp) don't show SVG images.
 - Replace `public/favicon.svg` with your own icon.
-- Set `site:` in `astro.config.mjs` to your real domain, for example `https://yourname.com`.
-  It is used for canonical links, the RSS feed and the sitemap.
+- `site:` in `astro.config.mjs` is the blog's public address (`https://blog.abhinavkr.org`).
+  Change it if you move to another domain: canonical links, share links, the RSS feed and
+  the sitemap all use it.
 - Delete the sample posts in `src/content/blog/`. Keep `_template.md`; it is ignored.
 
 ## 2. Write a post
@@ -144,6 +145,21 @@ It is **off until you fill in `comments` in `src/site.config.ts`**. One-time set
 
 Each post's thread is keyed by its URL. Renaming a post's file therefore starts a new,
 empty thread; the old discussion stays in GitHub.
+
+## View counts (GoatCounter)
+
+See how many people read each post with [GoatCounter](https://www.goatcounter.com):
+free for personal sites, and it sets no cookies. The numbers are private, on your GoatCounter
+dashboard; readers don't see them.
+
+It is **off until you add your site code**:
+
+1. Sign up at https://www.goatcounter.com/signup and pick a code, for example `abhinavkr`.
+   Your dashboard is then `https://abhinavkr.goatcounter.com`.
+2. In `src/site.config.ts`, set `analytics: { goatcounter: 'abhinavkr' }` and push.
+
+Visits to the local preview are never counted. To leave out your own visits to the live site,
+open `https://blog.abhinavkr.org/#toggle-goatcounter` once in each browser you use.
 
 ## 4. Work on it locally (optional)
 
