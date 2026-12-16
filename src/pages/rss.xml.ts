@@ -8,7 +8,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: site.name,
     description: site.description,
-    site: context.site ?? 'https://example.com',
+    site: context.site!, // always set: `site` in astro.config.mjs
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,

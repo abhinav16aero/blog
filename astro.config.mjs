@@ -3,9 +3,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  // ⚠️ Change this to your real domain before going live.
-  // It is used for canonical links, the RSS feed and the sitemap.
-  site: 'https://example.com',
+  // The blog's public address, used for canonical links, share links, the RSS feed and the sitemap.
+  site: 'https://blog.abhinavkr.org',
 
   integrations: [sitemap()],
 
