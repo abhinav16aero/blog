@@ -150,6 +150,6 @@ export const site = {
    * See "View counts (GoatCounter)" in README.md.
    */
   analytics: {
-    goatcounter: '',
+    goatcounter: 'abhinavkr',
   },
 };
